@@ -68,9 +68,9 @@ Simply open `index.html` in any modern browser or host it via **GitHub Pages** /
 - [x] Real-time global & private messaging
 - [x] Custom `@username` system and user profiles
 - [x] Google & GitHub OAuth authentication
-- [ ] Voice messages & file attachments via Supabase Storage
+- [x] Voice messages & file attachments via Supabase Storage
 - [ ] Read receipts & online presence indicators
-- [ ] Official `.apk` (Android) and `.ipa` (iOS) builds
+- [ ] Official `.apk` (Android) build
 
 ---
 
