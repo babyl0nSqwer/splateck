@@ -25,12 +25,95 @@
       --success: #4ade80;
       --danger: #f87171;
       --msg-font-size: 14px;
+      --sea-wave-1: #6ea8e6;
+      --sea-wave-2: #8ab9eb;
+      --sea-wave-3: #a6cbf2;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    body[data-theme="midnight"] {
+      --bg-base: #05070d;
+      --bg-panel: rgba(9, 13, 23, 0.92);
+      --bg-elevated: #111829;
+      --bg-hover: #18233b;
+      --bg-active: #203152;
+      --bg-input: #070a12;
+      --border-line: rgba(120, 150, 215, 0.14);
+      --border-strong: rgba(120, 150, 215, 0.28);
+      --text-main: #edf2ff;
+      --text-muted: #7688ad;
+      --accent: #6382f5;
+      --accent-hover: #7e9aff;
+      --bubble-in: rgba(14, 21, 38, 0.94);
+      --bubble-out: rgba(28, 45, 86, 0.95);
+      --sea-wave-1: #5570d6;
+      --sea-wave-2: #708bf0;
+      --sea-wave-3: #8fa6ff;
+    }
+
+    body[data-theme="nord"] {
+      --bg-base: #081017;
+      --bg-panel: rgba(12, 22, 31, 0.9);
+      --bg-elevated: #152838;
+      --bg-hover: #1d364b;
+      --bg-active: #254763;
+      --bg-input: #09131c;
+      --border-line: rgba(136, 192, 208, 0.16);
+      --border-strong: rgba(136, 192, 208, 0.3);
+      --text-main: #eceff4;
+      --text-muted: #81a1c1;
+      --accent: #5e81ac;
+      --accent-hover: #88c0d0;
+      --bubble-in: rgba(17, 30, 42, 0.92);
+      --bubble-out: rgba(31, 58, 79, 0.95);
+      --sea-wave-1: #5e81ac;
+      --sea-wave-2: #81a1c1;
+      --sea-wave-3: #88c0d0;
+    }
+
+    body[data-theme="sunset"] {
+      --bg-base: #120814;
+      --bg-panel: rgba(23, 12, 28, 0.9);
+      --bg-elevated: #2c1636;
+      --bg-hover: #3b1e47;
+      --bg-active: #522563;
+      --bg-input: #0d0610;
+      --border-line: rgba(235, 130, 195, 0.16);
+      --border-strong: rgba(235, 130, 195, 0.32);
+      --text-main: #fdf0fa;
+      --text-muted: #b088a8;
+      --accent: #d45da6;
+      --accent-hover: #eb7ac0;
+      --bubble-in: rgba(33, 17, 41, 0.94);
+      --bubble-out: rgba(74, 31, 89, 0.95);
+      --sea-wave-1: #b84c96;
+      --sea-wave-2: #d46ab2;
+      --sea-wave-3: #f08cc9;
+    }
+
+    body[data-theme="emerald"] {
+      --bg-base: #061210;
+      --bg-panel: rgba(10, 24, 21, 0.9);
+      --bg-elevated: #12302a;
+      --bg-hover: #19423a;
+      --bg-active: #20574c;
+      --bg-input: #070e0d;
+      --border-line: rgba(110, 214, 185, 0.16);
+      --border-strong: rgba(110, 214, 185, 0.3);
+      --text-main: #ebfbf6;
+      --text-muted: #7aa89b;
+      --accent: #2ea88d;
+      --accent-hover: #47c7ab;
+      --bubble-in: rgba(14, 33, 29, 0.94);
+      --bubble-out: rgba(24, 66, 57, 0.95);
+      --sea-wave-1: #2a947d;
+      --sea-wave-2: #42b59c;
+      --sea-wave-3: #66d4bc;
     }
 
     * {
@@ -48,6 +131,7 @@
       width: 100vw;
       overflow: hidden;
       overscroll-behavior: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
@@ -64,7 +148,7 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 15%, #111c2e 0%, var(--bg-base) 72%);
+      background: radial-gradient(circle at 50% 15%, var(--bg-elevated) 0%, var(--bg-base) 74%);
     }
 
     .sea-layer {
@@ -253,6 +337,29 @@
       0% { box-shadow: 0 0 0 0 rgba(112, 169, 232, 0.75); }
       70% { box-shadow: 0 0 0 8px rgba(112, 169, 232, 0); }
       100% { box-shadow: 0 0 0 0 rgba(112, 169, 232, 0); }
+    }
+
+    @keyframes videoNotePopIn {
+      0% { opacity: 0.7; transform: scale(0.92); }
+      65% { opacity: 1; transform: scale(1.22); }
+      100% { opacity: 1; transform: scale(1.16); }
+    }
+
+    @keyframes voiceCloudTalk {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      25% { transform: translateY(-3px) scale(1.07, 0.94) rotate(-2.5deg); }
+      50% { transform: translateY(1px) scale(0.95, 1.06) rotate(2deg); }
+      75% { transform: translateY(-2px) scale(1.05, 0.97) rotate(-1.5deg); }
+    }
+
+    @keyframes voiceBarBounce {
+      0%, 100% { height: 6px; opacity: 0.55; }
+      50% { height: 18px; opacity: 1; }
+    }
+
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(248, 113, 113, 0); }
     }
 
     /* ==================== ВСПЛЫВАЮЩЕЕ ГРУСТНОЕ ОБЛАЧКО ДЛЯ ТЕЛЕФОНА ==================== */
@@ -516,14 +623,14 @@
     }
 
     .min-btn.oauth-btn {
-      background-color: #131c2b;
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text-main);
       box-shadow: none;
     }
 
     .min-btn.oauth-btn:hover {
-      background-color: #1b283d;
+      background-color: var(--bg-hover);
       border-color: var(--accent);
     }
 
@@ -585,7 +692,7 @@
     }
 
     .link-action-btn:hover {
-      color: #9ec5f0;
+      color: var(--text-main);
       transform: translateY(-1px);
     }
 
@@ -627,7 +734,7 @@
       flex-direction: column;
       height: 100%;
       border-right: 1px solid var(--border-line);
-      background-color: rgba(11, 16, 24, 0.78);
+      background-color: var(--bg-input);
       overflow: hidden;
     }
 
@@ -657,7 +764,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 3px 9px;
-      background-color: rgba(91, 150, 214, 0.1);
+      background-color: rgba(91, 150, 214, 0.12);
       transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
     }
 
@@ -684,6 +791,13 @@
 
     .icon-btn:active {
       transform: scale(0.92);
+    }
+
+    .icon-btn.recording-live {
+      background-color: rgba(248, 113, 113, 0.22);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: recPulse 1.3s infinite;
     }
 
     .badge-num {
@@ -838,7 +952,7 @@
 
     .list-card:hover {
       border-color: var(--border-strong);
-      background-color: rgba(22, 32, 48, 0.7);
+      background-color: var(--bg-elevated);
     }
 
     .list-card.unread {
@@ -906,8 +1020,48 @@
       margin-top: 2px;
     }
 
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .theme-choice {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.18s ease, transform 0.15s var(--ease-spring), background-color 0.18s ease;
+    }
+
+    .theme-choice:hover {
+      background-color: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-choice.active {
+      border-color: var(--accent-hover);
+      background-color: var(--bg-active);
+    }
+
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
     .song-slot-box {
-      background-color: rgba(16, 24, 38, 0.9);
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-line);
       border-radius: 11px;
       padding: 9px 10px;
@@ -958,7 +1112,7 @@
       min-height: 58px;
       padding-bottom: var(--safe-bottom);
       border-top: 1px solid var(--border-line);
-      background-color: rgba(11, 16, 24, 0.94);
+      background-color: var(--bg-input);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       flex-shrink: 0;
@@ -997,7 +1151,7 @@
       flex-direction: column;
       height: 100%;
       overflow: hidden;
-      background-color: #060b14;
+      background-color: var(--bg-base);
       animation: paneSwitch 0.25s var(--ease-out);
     }
 
@@ -1016,7 +1170,7 @@
       min-height: 54px;
       padding: calc(6px + var(--safe-top)) 14px 6px;
       border-bottom: 1px solid var(--border-line);
-      background-color: rgba(11, 17, 27, 0.88);
+      background-color: var(--bg-panel);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
@@ -1085,7 +1239,7 @@
       padding: 24px 16px;
       max-width: 300px;
       color: var(--text-muted);
-      background-color: rgba(9, 15, 25, 0.72);
+      background-color: var(--bg-panel);
       border: 1px solid var(--border-line);
       border-radius: 18px;
       backdrop-filter: blur(4px);
@@ -1165,7 +1319,7 @@
 
     .forwarded-tag {
       font-size: 11px;
-      color: #9ec5f0;
+      color: var(--accent-hover);
       font-weight: 600;
       margin-bottom: 4px;
     }
@@ -1229,13 +1383,23 @@
 
     .video-note-box {
       margin-top: 6px;
-      width: 196px;
-      height: 196px;
+      width: 176px;
+      height: 176px;
       border-radius: 28px;
       overflow: hidden;
-      border: 2px solid rgba(112, 169, 232, 0.45);
+      border: 2px solid var(--accent);
       background: #050911;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .video-note-box.expanded-note {
+      transform: scale(1.16);
+      border-color: var(--accent-hover);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      animation: videoNotePopIn 0.34s var(--ease-spring) forwards;
+      z-index: 4;
     }
 
     .video-note-box video {
@@ -1260,6 +1424,112 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .voice-msg-box {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      min-width: 215px;
+      max-width: 270px;
+    }
+
+    .voice-cloud-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .voice-cloud-svg {
+      width: 44px;
+      height: 32px;
+      color: var(--accent-hover);
+      transform-origin: center bottom;
+    }
+
+    .voice-msg-box.playing .voice-cloud-svg {
+      animation: voiceCloudTalk 0.68s ease-in-out infinite;
+    }
+
+    .voice-wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 20px;
+    }
+
+    .voice-wave-bar {
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--accent-hover);
+      opacity: 0.5;
+    }
+
+    .voice-wave-bar:nth-child(2) {
+      height: 12px;
+    }
+
+    .voice-msg-box.playing .voice-wave-bar {
+      animation: voiceBarBounce 0.52s ease-in-out infinite;
+    }
+
+    .voice-msg-box.playing .voice-wave-bar:nth-child(2) {
+      animation-delay: 0.14s;
+    }
+
+    .voice-msg-box.playing .voice-wave-bar:nth-child(3) {
+      animation-delay: 0.28s;
+    }
+
+    .voice-play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease-spring), background-color 0.18s ease;
+    }
+
+    .voice-play-btn:hover {
+      background-color: var(--accent-hover);
+      transform: scale(1.06);
+    }
+
+    .voice-meta-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .voice-title-row {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .voice-status-row {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .att-audio-box {
@@ -1309,7 +1579,7 @@
       display: none;
       padding: 7px 14px;
       border-top: 1px solid var(--border-line);
-      background-color: rgba(11, 17, 27, 0.94);
+      background-color: var(--bg-panel);
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -1347,11 +1617,11 @@
       z-index: 2;
       padding: 10px 12px calc(10px + var(--safe-bottom));
       border-top: 1px solid var(--border-line);
-      background-color: rgba(11, 17, 27, 0.94);
+      background-color: var(--bg-panel);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -1431,7 +1701,6 @@
         max-width: 100%;
         border-radius: 22px;
         padding: 18px 15px;
-        background-color: rgba(12, 18, 28, 0.95);
       }
 
       .min-input {
@@ -1458,7 +1727,6 @@
 
       .sidebar-col {
         border-right: none;
-        background-color: rgba(9, 14, 22, 0.92);
       }
 
       .app-shell.mobile-chat .sidebar-col {
@@ -1481,7 +1749,6 @@
 
       .bottom-bar {
         min-height: 62px;
-        background-color: rgba(9, 14, 22, 0.97);
       }
 
       .nav-btn {
@@ -1513,8 +1780,8 @@
       }
 
       .video-note-box {
-        width: 176px;
-        height: 176px;
+        width: 164px;
+        height: 164px;
         border-radius: 26px;
       }
     }
@@ -1525,13 +1792,13 @@
   <!-- КОНТУРНОЕ МОРЕ НА ФОНЕ -->
   <div class="sea-backdrop" aria-hidden="true">
     <svg class="sea-layer wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,110 C240,40 480,180 720,110 C960,40 1200,180 1440,110" fill="none" stroke="#6ea8e6" stroke-width="2"/>
+      <path d="M0,110 C240,40 480,180 720,110 C960,40 1200,180 1440,110" fill="none" stroke="var(--sea-wave-1)" stroke-width="2"/>
     </svg>
     <svg class="sea-layer wave-mid" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,125 C300,195 540,55 840,125 C1140,195 1300,70 1440,125" fill="none" stroke="#8ab9eb" stroke-width="2.2"/>
+      <path d="M0,125 C300,195 540,55 840,125 C1140,195 1300,70 1440,125" fill="none" stroke="var(--sea-wave-2)" stroke-width="2.2"/>
     </svg>
     <svg class="sea-layer wave-front" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,140 C220,75 520,190 820,120 C1120,50 1280,165 1440,115" fill="none" stroke="#a6cbf2" stroke-width="2.4"/>
+      <path d="M0,140 C220,75 520,190 820,120 C1120,50 1280,165 1440,115" fill="none" stroke="var(--sea-wave-3)" stroke-width="2.4"/>
     </svg>
   </div>
 
@@ -1681,7 +1948,7 @@
           <div id="chatsListBox" style="display: flex; flex-direction: column; gap: 4px;"></div>
         </div>
 
-        <!-- 2. СПЛАТЫ (ПОИСК БЕЗ СПИСКА ВСЕХ ПОЛЬЗОВАТЕЛЕЙ ПО УМОЛЧАНИЮ) -->
+        <!-- 2. СПЛАТЫ -->
         <div class="tab-pane" id="pane-splats">
           <input type="text" id="searchSplatsInput" class="min-input" placeholder="Введите @юзернейм или имя для поиска...">
           <div id="splatsListBox" style="display: flex; flex-direction: column; gap: 6px;"></div>
@@ -1731,10 +1998,10 @@
               <button type="button" class="small-btn" id="settingsSwitchAccountBtn" data-i18n="switchAccountBtn">Сменить аккаунт</button>
             </div>
 
-            <label class="small-btn" style="text-align: center; cursor: pointer; padding: 9px;" data-i18n="pickAvatarBtn">
+            <button type="button" class="small-btn" id="pickAvatarBtn" style="text-align: center; cursor: pointer; padding: 9px; width: 100%;" data-i18n="pickAvatarBtn">
               Выбрать аватарку
-              <input type="file" id="avatarUploadInput" accept="image/*" style="display: none;">
-            </label>
+            </button>
+            <input type="file" id="avatarUploadInput" accept="image/*" style="position: fixed; left: -9999px; width: 1px; height: 1px; opacity: 0;">
 
             <div class="field" style="margin-bottom: 0;">
               <label class="field-label" for="settingsDisplayNameInput" data-i18n="displayNameLabel">Имя пользователя</label>
@@ -1774,6 +2041,32 @@
 
           <!-- НАСТРОЙКИ ПРИЛОЖЕНИЯ -->
           <div class="settings-card" id="subPaneApp" style="display: none;">
+            <div class="settings-section-title" data-i18n="appearanceSection">Оформление</div>
+            <div class="theme-grid" id="themePickerGrid">
+              <button type="button" class="theme-choice active" data-theme="default">
+                <span class="theme-swatch" style="background: #5b96d6;"></span>
+                <span data-i18n="themeDefault">Морской синий</span>
+              </button>
+              <button type="button" class="theme-choice" data-theme="midnight">
+                <span class="theme-swatch" style="background: #6382f5;"></span>
+                <span data-i18n="themeMidnight">Полночь</span>
+              </button>
+              <button type="button" class="theme-choice" data-theme="nord">
+                <span class="theme-swatch" style="background: #88c0d0;"></span>
+                <span data-i18n="themeNord">Северный лёд</span>
+              </button>
+              <button type="button" class="theme-choice" data-theme="sunset">
+                <span class="theme-swatch" style="background: #d45da6;"></span>
+                <span data-i18n="themeSunset">Неоновый закат</span>
+              </button>
+              <button type="button" class="theme-choice" data-theme="emerald" style="grid-column: 1 / -1;">
+                <span class="theme-swatch" style="background: #2ea88d;"></span>
+                <span data-i18n="themeEmerald">Изумрудная волна</span>
+              </button>
+            </div>
+
+            <div class="divider-line"></div>
+
             <div class="settings-section-title" data-i18n="langSection">Язык / Language</div>
             <div class="segmented" id="langSeg" style="margin-bottom: 0;">
               <div class="seg-thumb"></div>
@@ -1792,7 +2085,7 @@
 
             <div class="divider-line"></div>
 
-            <div class="settings-section-title" data-i18n="notifsSection">Уведомления</div>
+            <div class="settings-section-title" data-i18n="notifsSection">Звуки и уведомления</div>
             <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px;">
               <span data-i18n="soundLabel">Звук уведомлений</span>
               <input type="checkbox" id="soundCheck" checked>
@@ -1895,23 +2188,32 @@
       </div>
 
       <div class="composer">
-        <label class="icon-btn" title="Прикрепить mp3, фото, видео или документ" style="width: 40px; height: 40px; cursor: pointer;">
+        <label class="icon-btn" title="Прикрепить mp3, фото, видео или документ" style="width: 38px; height: 38px; cursor: pointer;">
           <svg class="svg-icon" viewBox="0 0 24 24">
             <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
           </svg>
           <input type="file" id="fileAttachInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip,.rar,.7z" style="display: none;">
         </label>
 
-        <button type="button" class="icon-btn" id="openVideoNoteBtn" title="Видеосообщение (квадратик)" style="width: 40px; height: 40px;">
+        <button type="button" class="icon-btn" id="openVideoNoteBtn" title="Видео-квадратик" style="width: 38px; height: 38px;">
           <svg class="svg-icon" viewBox="0 0 24 24">
             <rect x="4" y="4" width="16" height="16" rx="5"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
         </button>
 
+        <button type="button" class="icon-btn" id="voiceRecordBtn" title="Записать голосовое сообщение" style="width: 38px; height: 38px;">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+          </svg>
+        </button>
+
         <input type="text" id="msgTextInput" class="min-input" placeholder="Пиши сюда!)" autocomplete="off">
 
-        <button type="button" class="icon-btn" id="sendMsgBtn" title="Отправить" style="width: 42px; height: 40px; background-color: var(--accent); border-color: var(--accent); color: #fff;">
+        <button type="button" class="icon-btn" id="sendMsgBtn" title="Отправить" style="width: 40px; height: 38px; background-color: var(--accent); border-color: var(--accent); color: #fff;">
           <svg class="svg-icon" viewBox="0 0 24 24">
             <line x1="22" y1="2" x2="11" y2="13"/>
             <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -1978,17 +2280,17 @@
         <video id="videoNotePreviewEl" autoplay playsinline muted></video>
       </div>
 
+      <div style="font-size: 12px; color: var(--accent-hover); text-align: center;" id="videoRecStatusText"></div>
       <div class="field-err" id="videoNoteErr" style="text-align: center;"></div>
 
-      <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px;">
-        <button type="button" class="small-btn primary" id="startStopRecBtn" data-i18n="startRecordBtn">Начать запись</button>
+      <div style="display: flex; justify-content: center;">
         <label class="small-btn" style="cursor: pointer; display: inline-flex; align-items: center;" data-i18n="pickVideoFileBtn">
           Файл
           <input type="file" id="videoNoteFileInput" accept="video/*" style="display: none;">
         </label>
       </div>
 
-      <button type="button" class="min-btn" id="sendVideoNoteBtn" style="display: none;" data-i18n="sendVideoNoteBtn">Отправить квадратик</button>
+      <button type="button" class="min-btn" id="sendVideoNoteBtn" data-i18n="sendVideoNoteBtn">Отправить квадратик</button>
     </div>
   </div>
 
@@ -2135,12 +2437,18 @@
         noSongAttached: 'Песня не прикреплена',
         saveAccountBtn: 'Сохранить аккаунт',
         logoutBtn: 'Выйти',
+        appearanceSection: 'Оформление',
+        themeDefault: 'Морской синий',
+        themeMidnight: 'Полночь',
+        themeNord: 'Северный лёд',
+        themeSunset: 'Неоновый закат',
+        themeEmerald: 'Изумрудная волна',
         langSection: 'Язык / Language',
         fontSizeSection: 'Размер текста в чатах',
         fontSmall: 'Малый (13px)',
         fontMedium: 'Средний (14px)',
         fontLarge: 'Крупный (16px)',
-        notifsSection: 'Уведомления',
+        notifsSection: 'Звуки и уведомления',
         soundLabel: 'Звук уведомлений',
         popupPreviewLabel: 'Показывать текст в тостах',
         passwordSection: 'Пароли',
@@ -2169,10 +2477,14 @@
         profileSongLabel: 'Песня профиля',
         writeMessageBtn: 'Написать',
         videoNoteTitle: 'Видео-квадратик',
-        startRecordBtn: 'Начать запись',
-        stopRecordBtn: 'Остановить',
         pickVideoFileBtn: 'Файл',
         sendVideoNoteBtn: 'Отправить квадратик',
+        recordingNowLabel: 'Идёт запись... нажми «Отправить квадратик»',
+        voiceMessageLabel: 'Голосовое сообщение',
+        voiceRecordingBtnTitle: 'Остановить и отправить голосовое',
+        voiceIdleBtnTitle: 'Записать голосовое сообщение',
+        voiceSpeakingStatus: 'Облачко говорит...',
+        voiceReadyStatus: 'Нажми для прослушивания',
         sendResetLinkBtn: 'Отправить ссылку на почту',
         newPasswordLabel: 'Новый пароль',
         saveNewPasswordBtn: 'Сохранить новый пароль'
@@ -2213,12 +2525,18 @@
         noSongAttached: 'No song attached',
         saveAccountBtn: 'Save account',
         logoutBtn: 'Log out',
+        appearanceSection: 'Appearance',
+        themeDefault: 'Sea Blue',
+        themeMidnight: 'Midnight',
+        themeNord: 'Nordic Ice',
+        themeSunset: 'Neon Sunset',
+        themeEmerald: 'Emerald Wave',
         langSection: 'Language / Язык',
         fontSizeSection: 'Chat text size',
         fontSmall: 'Small (13px)',
         fontMedium: 'Medium (14px)',
         fontLarge: 'Large (16px)',
-        notifsSection: 'Notifications',
+        notifsSection: 'Sounds & Alerts',
         soundLabel: 'Notification sound',
         popupPreviewLabel: 'Show text preview in toasts',
         passwordSection: 'Passwords',
@@ -2247,10 +2565,14 @@
         profileSongLabel: 'Profile song',
         writeMessageBtn: 'Message',
         videoNoteTitle: 'Square video note',
-        startRecordBtn: 'Start recording',
-        stopRecordBtn: 'Stop',
         pickVideoFileBtn: 'File',
         sendVideoNoteBtn: 'Send square note',
+        recordingNowLabel: 'Recording... tap «Send square note»',
+        voiceMessageLabel: 'Voice message',
+        voiceRecordingBtnTitle: 'Stop & send voice message',
+        voiceIdleBtnTitle: 'Record voice message',
+        voiceSpeakingStatus: 'Cloud is speaking...',
+        voiceReadyStatus: 'Tap to listen',
         sendResetLinkBtn: 'Send reset link',
         newPasswordLabel: 'New password',
         saveNewPasswordBtn: 'Save new password'
@@ -2261,6 +2583,7 @@
       try {
         const raw = localStorage.getItem(PREFS_KEY);
         return {
+          theme: 'default',
           lang: 'ru',
           fontSize: '14px',
           sound: true,
@@ -2269,7 +2592,7 @@
           ...(raw ? JSON.parse(raw) : {})
         };
       } catch {
-        return { lang: 'ru', fontSize: '14px', sound: true, toastPreview: true, hideOnBlur: false };
+        return { theme: 'default', lang: 'ru', fontSize: '14px', sound: true, toastPreview: true, hideOnBlur: false };
       }
     }
 
@@ -2335,6 +2658,46 @@
     const profileAudioEl = new Audio();
     let activeSongOwnerId = null;
 
+    const voiceAudioEl = new Audio();
+    let activeVoiceMsgId = null;
+
+    function syncVoiceVisuals() {
+      const playing = !voiceAudioEl.paused && Boolean(voiceAudioEl.src);
+      document.querySelectorAll('.voice-msg-box').forEach((box) => {
+        const mid = box.getAttribute('data-voice-id');
+        const isThisPlaying = playing && mid === activeVoiceMsgId;
+        box.classList.toggle('playing', isThisPlaying);
+        const btn = box.querySelector('.voice-play-btn');
+        const st = box.querySelector('.voice-status-row');
+        if (btn) btn.textContent = isThisPlaying ? '❚❚' : '▶';
+        if (st) st.textContent = isThisPlaying ? t('voiceSpeakingStatus') : t('voiceReadyStatus');
+      });
+    }
+
+    voiceAudioEl.addEventListener('play', syncVoiceVisuals);
+    voiceAudioEl.addEventListener('pause', syncVoiceVisuals);
+    voiceAudioEl.addEventListener('ended', () => {
+      activeVoiceMsgId = null;
+      syncVoiceVisuals();
+    });
+
+    function togglePlayVoice(msgId, srcData) {
+      if (!srcData) return;
+      if (activeVoiceMsgId === msgId && !voiceAudioEl.paused) {
+        voiceAudioEl.pause();
+        syncVoiceVisuals();
+        return;
+      }
+      profileAudioEl.pause();
+      activeSongOwnerId = null;
+      refreshDanceAnimations();
+
+      activeVoiceMsgId = msgId;
+      voiceAudioEl.src = srcData;
+      voiceAudioEl.play().catch(() => {});
+      syncVoiceVisuals();
+    }
+
     function refreshDanceAnimations() {
       const playing = !profileAudioEl.paused && Boolean(profileAudioEl.src);
       document.getElementById('settingsDanceStage').classList.toggle('playing', playing && activeSongOwnerId === user?.id);
@@ -2358,6 +2721,10 @@
         refreshDanceAnimations();
         return;
       }
+      voiceAudioEl.pause();
+      activeVoiceMsgId = null;
+      syncVoiceVisuals();
+
       activeSongOwnerId = targetUser.id;
       profileAudioEl.src = targetUser.profile_song_data;
       profileAudioEl.play().catch(() => {});
@@ -2419,6 +2786,7 @@
     const settingsContactHeading = document.getElementById('settingsContactHeading');
     const openMyCardBtn = document.getElementById('openMyCardBtn');
     const settingsSwitchAccountBtn = document.getElementById('settingsSwitchAccountBtn');
+    const pickAvatarBtn = document.getElementById('pickAvatarBtn');
     const avatarUploadInput = document.getElementById('avatarUploadInput');
     const settingsDisplayNameInput = document.getElementById('settingsDisplayNameInput');
     const settingsHandleInput = document.getElementById('settingsHandleInput');
@@ -2433,6 +2801,7 @@
     const accountSaveOk = document.getElementById('accountSaveOk');
     const logoutAccountBtn = document.getElementById('logoutAccountBtn');
 
+    const themePickerGrid = document.getElementById('themePickerGrid');
     const langSeg = document.getElementById('langSeg');
     const btnLangRu = document.getElementById('btnLangRu');
     const btnLangEn = document.getElementById('btnLangEn');
@@ -2462,8 +2831,8 @@
     const videoNoteModal = document.getElementById('videoNoteModal');
     const closeVideoNoteModal = document.getElementById('closeVideoNoteModal');
     const videoNotePreviewEl = document.getElementById('videoNotePreviewEl');
+    const videoRecStatusText = document.getElementById('videoRecStatusText');
     const videoNoteErr = document.getElementById('videoNoteErr');
-    const startStopRecBtn = document.getElementById('startStopRecBtn');
     const videoNoteFileInput = document.getElementById('videoNoteFileInput');
     const sendVideoNoteBtn = document.getElementById('sendVideoNoteBtn');
 
@@ -2500,6 +2869,7 @@
     const clearAttBtn = document.getElementById('clearAttBtn');
     const fileAttachInput = document.getElementById('fileAttachInput');
     const openVideoNoteBtn = document.getElementById('openVideoNoteBtn');
+    const voiceRecordBtn = document.getElementById('voiceRecordBtn');
     const msgTextInput = document.getElementById('msgTextInput');
     const sendMsgBtn = document.getElementById('sendMsgBtn');
 
@@ -2525,6 +2895,26 @@
     const toastTitle = document.getElementById('toastTitle');
     const toastBody = document.getElementById('toastBody');
 
+    function applyThemeSelection() {
+      const th = prefs.theme || 'default';
+      if (th === 'default') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', th);
+      }
+      themePickerGrid.querySelectorAll('.theme-choice').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === th);
+      });
+    }
+
+    themePickerGrid.querySelectorAll('.theme-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        prefs.theme = btn.dataset.theme || 'default';
+        savePrefs();
+        applyThemeSelection();
+      });
+    });
+
     function applyLanguage() {
       document.documentElement.lang = prefs.lang;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -2535,6 +2925,7 @@
       searchSplatsInput.placeholder = t('searchSplatsPh');
       msgTextInput.placeholder = t('msgInputPh');
       sadCloudText.textContent = t('sadPhoneMsg');
+      voiceRecordBtn.title = voiceRecorder ? t('voiceRecordingBtnTitle') : t('voiceIdleBtnTitle');
 
       if (prefs.lang === 'en') {
         langSeg.classList.add('right');
@@ -2548,9 +2939,11 @@
 
       authSubmit.textContent = mode === 'login' ? t('loginBtn') : t('registerBtn');
       syncSplatsBadge();
+      syncVoiceVisuals();
     }
 
     function applyAppPrefs() {
+      applyThemeSelection();
       document.documentElement.style.setProperty('--msg-font-size', prefs.fontSize || '14px');
       fontSizeSelect.value = prefs.fontSize || '14px';
       soundCheck.checked = Boolean(prefs.sound);
@@ -3364,6 +3757,7 @@
       }
       accountsModal.classList.remove('open');
       profileAudioEl.pause();
+      voiceAudioEl.pause();
       await db.auth.signOut();
       user = null;
       googleAuthBtn.disabled = false;
@@ -3520,11 +3914,22 @@
       syncSplatsBadge();
     }
 
+    pickAvatarBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      avatarUploadInput.value = '';
+      avatarUploadInput.click();
+    });
+
     avatarUploadInput.addEventListener('change', async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      draftAvatar = await shrinkImage(f, 220);
-      setAvatar(settingsAvatarEl, draftAvatar, settingsDisplayNameInput.value);
+      try {
+        draftAvatar = await shrinkImage(f, 240);
+        setAvatar(settingsAvatarEl, draftAvatar, settingsDisplayNameInput.value || getUserDisplayName(profile));
+      } catch {
+        handleErrMsg.textContent = prefs.lang === 'en' ? 'Could not load image' : 'Не удалось загрузить изображение';
+      }
     });
 
     const pickSongBtn = document.getElementById('pickSongBtn');
@@ -3646,6 +4051,7 @@
 
     logoutAccountBtn.addEventListener('click', async () => {
       profileAudioEl.pause();
+      voiceAudioEl.pause();
       activeSongOwnerId = null;
       await db.auth.signOut();
       user = null;
@@ -4096,6 +4502,7 @@
             attachment_size: messageToForward.attachment_size || '',
             attachment_data: messageToForward.attachment_data || '',
             is_video_note: Boolean(messageToForward.is_video_note),
+            is_voice: Boolean(messageToForward.is_voice),
             forwarded_from: origAuthor
           };
 
@@ -4119,36 +4526,50 @@
 
     forwardSearchInput.addEventListener('input', renderForwardUsers);
 
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let cameraStream = null;
-    let readyVideoNoteData = '';
-    let readyVideoNoteMime = 'video/webm';
+    /* ==================== ВИДЕОКВАДРАТИКИ: СРАЗУ ЗАПИСЬ ПРИ НАЖАТИИ, СТОП И ОТПРАВКА ПО КНОПКЕ ==================== */
+    let videoMediaRecorder = null;
+    let videoRecordedChunks = [];
+    let videoCameraStream = null;
+    let videoModalClosing = false;
 
-    function stopCameraStream() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        try { mediaRecorder.stop(); } catch {}
-      }
-      mediaRecorder = null;
-      if (cameraStream) {
-        cameraStream.getTracks().forEach((tr) => tr.stop());
-        cameraStream = null;
+    function cleanupVideoNoteHardware() {
+      if (videoCameraStream) {
+        videoCameraStream.getTracks().forEach((tr) => tr.stop());
+        videoCameraStream = null;
       }
       videoNotePreviewEl.srcObject = null;
-      startStopRecBtn.textContent = t('startRecordBtn');
     }
 
     openVideoNoteBtn.addEventListener('click', async () => {
+      if (!user) return;
+      videoModalClosing = false;
       videoNoteErr.textContent = '';
-      readyVideoNoteData = '';
-      sendVideoNoteBtn.style.display = 'none';
-      videoNotePreviewEl.controls = false;
+      videoRecStatusText.textContent = '';
+      sendVideoNoteBtn.disabled = false;
       videoNotePreviewEl.src = '';
+      videoNotePreviewEl.muted = true;
+      videoRecordedChunks = [];
+      videoMediaRecorder = null;
       videoNoteModal.classList.add('open');
 
       try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-        videoNotePreviewEl.srcObject = cameraStream;
+        videoCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+        if (videoModalClosing) {
+          cleanupVideoNoteHardware();
+          return;
+        }
+        videoNotePreviewEl.srcObject = videoCameraStream;
+        videoRecordedChunks = [];
+        try {
+          videoMediaRecorder = new MediaRecorder(videoCameraStream);
+        } catch {
+          videoMediaRecorder = new MediaRecorder(videoCameraStream, { mimeType: 'video/webm' });
+        }
+        videoMediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) videoRecordedChunks.push(ev.data);
+        };
+        videoMediaRecorder.start(200);
+        videoRecStatusText.textContent = t('recordingNowLabel');
       } catch {
         videoNoteErr.textContent = prefs.lang === 'en'
           ? 'Camera unavailable — pick a video file'
@@ -4157,51 +4578,72 @@
     });
 
     closeVideoNoteModal.addEventListener('click', () => {
-      stopCameraStream();
+      videoModalClosing = true;
+      if (videoMediaRecorder && videoMediaRecorder.state !== 'inactive') {
+        videoMediaRecorder.onstop = null;
+        try { videoMediaRecorder.stop(); } catch {}
+      }
+      videoMediaRecorder = null;
+      videoRecordedChunks = [];
+      cleanupVideoNoteHardware();
       videoNoteModal.classList.remove('open');
     });
 
-    startStopRecBtn.addEventListener('click', () => {
-      videoNoteErr.textContent = '';
-      if (!mediaRecorder) {
-        if (!cameraStream) {
-          videoNoteErr.textContent = prefs.lang === 'en' ? 'No camera stream' : 'Нет потока с камеры';
-          return;
-        }
-        recordedChunks = [];
-        try {
-          mediaRecorder = new MediaRecorder(cameraStream);
-        } catch {
-          videoNoteErr.textContent = 'MediaRecorder не поддерживается в этом браузере';
-          return;
-        }
-        mediaRecorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+    async function dispatchVideoNoteBlob(blob, fallbackMime) {
+      if (!user || !blob || blob.size === 0) return;
+      if (blob.size > 8 * 1024 * 1024) {
+        videoNoteErr.textContent = prefs.lang === 'en' ? 'Video too large (max 8 MB)' : 'Видео слишком большое (макс. 8 МБ)';
+        sendVideoNoteBtn.disabled = false;
+        return;
+      }
+      const dataUrl = await toDataUrl(blob);
+      const myAuthor = normalizeHandle(profile.username) || getUserDisplayName(profile) || 'User';
+      const payload = {
+        chat_id: activeChatId,
+        sender_id: user.id,
+        username: myAuthor,
+        avatar_url: profile.avatar_url || '',
+        content: '',
+        attachment_name: 'video-note.webm',
+        attachment_type: blob.type || fallbackMime || 'video/webm',
+        attachment_size: fmtSize(blob.size),
+        attachment_data: dataUrl,
+        is_video_note: true,
+        reply_to: replyTarget ? replyTarget : null
+      };
+
+      videoModalClosing = true;
+      cleanupVideoNoteHardware();
+      videoNoteModal.classList.remove('open');
+      cancelReplyBtn.click();
+      sendVideoNoteBtn.disabled = false;
+
+      const { data: inserted, error } = await db.from('messages').insert([payload]).select().single();
+      if (error) {
+        alert(error.message);
+        return;
+      }
+      if (inserted) appendMessage(inserted);
+    }
+
+    sendVideoNoteBtn.addEventListener('click', () => {
+      if (!user) return;
+      sendVideoNoteBtn.disabled = true;
+
+      if (videoMediaRecorder && videoMediaRecorder.state !== 'inactive') {
+        const rec = videoMediaRecorder;
+        rec.onstop = async () => {
+          const blob = new Blob(videoRecordedChunks, { type: rec.mimeType || 'video/webm' });
+          videoMediaRecorder = null;
+          await dispatchVideoNoteBlob(blob, rec.mimeType || 'video/webm');
         };
-        mediaRecorder.onstop = async () => {
-          const blob = new Blob(recordedChunks, { type: mediaRecorder?.mimeType || 'video/webm' });
-          if (blob.size > 8 * 1024 * 1024) {
-            videoNoteErr.textContent = prefs.lang === 'en' ? 'Video too large (max 8 MB)' : 'Видео слишком большое (макс. 8 МБ)';
-            return;
-          }
-          readyVideoNoteMime = blob.type || 'video/webm';
-          readyVideoNoteData = await toDataUrl(blob);
-          if (cameraStream) {
-            cameraStream.getTracks().forEach((tr) => tr.stop());
-            cameraStream = null;
-          }
-          videoNotePreviewEl.srcObject = null;
-          videoNotePreviewEl.src = readyVideoNoteData;
-          videoNotePreviewEl.muted = false;
-          videoNotePreviewEl.controls = true;
-          sendVideoNoteBtn.style.display = 'inline-flex';
-        };
-        mediaRecorder.start();
-        startStopRecBtn.textContent = t('stopRecordBtn');
+        try { rec.stop(); } catch { sendVideoNoteBtn.disabled = false; }
+      } else if (videoRecordedChunks.length > 0) {
+        const blob = new Blob(videoRecordedChunks, { type: 'video/webm' });
+        dispatchVideoNoteBlob(blob, 'video/webm');
       } else {
-        mediaRecorder.stop();
-        mediaRecorder = null;
-        startStopRecBtn.textContent = t('startRecordBtn');
+        sendVideoNoteBtn.disabled = false;
+        videoNoteErr.textContent = prefs.lang === 'en' ? 'No recorded video yet' : 'Нет записанного видео';
       }
     });
 
@@ -4212,36 +4654,87 @@
         videoNoteErr.textContent = prefs.lang === 'en' ? 'Max 8 MB' : 'Максимум 8 МБ';
         return;
       }
-      stopCameraStream();
-      readyVideoNoteMime = f.type || 'video/mp4';
-      readyVideoNoteData = await toDataUrl(f);
-      videoNotePreviewEl.src = readyVideoNoteData;
-      videoNotePreviewEl.muted = false;
-      videoNotePreviewEl.controls = true;
-      sendVideoNoteBtn.style.display = 'inline-flex';
+      if (videoMediaRecorder && videoMediaRecorder.state !== 'inactive') {
+        videoMediaRecorder.onstop = null;
+        try { videoMediaRecorder.stop(); } catch {}
+        videoMediaRecorder = null;
+      }
+      await dispatchVideoNoteBlob(f, f.type || 'video/mp4');
     });
 
-    sendVideoNoteBtn.addEventListener('click', async () => {
-      if (!user || !readyVideoNoteData) return;
-      const myAuthor = normalizeHandle(profile.username) || getUserDisplayName(profile) || 'User';
-      const payload = {
-        chat_id: activeChatId,
-        sender_id: user.id,
-        username: myAuthor,
-        avatar_url: profile.avatar_url || '',
-        content: '',
-        attachment_name: 'video-note.webm',
-        attachment_type: readyVideoNoteMime,
-        attachment_size: '',
-        attachment_data: readyVideoNoteData,
-        is_video_note: true,
-        reply_to: replyTarget ? replyTarget : null
-      };
-      stopCameraStream();
-      videoNoteModal.classList.remove('open');
-      cancelReplyBtn.click();
-      const { error } = await db.from('messages').insert([payload]);
-      if (error) alert(error.message);
+    /* ==================== ГОЛОСОВЫЕ СООБЩЕНИЯ ==================== */
+    let voiceRecorder = null;
+    let voiceChunks = [];
+    let voiceStream = null;
+
+    function stopVoiceStream() {
+      if (voiceStream) {
+        voiceStream.getTracks().forEach((tr) => tr.stop());
+        voiceStream = null;
+      }
+      voiceRecorder = null;
+      voiceRecordBtn.classList.remove('recording-live');
+      voiceRecordBtn.title = t('voiceIdleBtnTitle');
+    }
+
+    voiceRecordBtn.addEventListener('click', async () => {
+      if (!user) return;
+
+      if (voiceRecorder && voiceRecorder.state !== 'inactive') {
+        const rec = voiceRecorder;
+        rec.onstop = async () => {
+          const blob = new Blob(voiceChunks, { type: rec.mimeType || 'audio/webm' });
+          stopVoiceStream();
+          if (blob.size === 0) return;
+          if (blob.size > 8 * 1024 * 1024) {
+            alert(prefs.lang === 'en' ? 'Voice message too large' : 'Голосовое сообщение слишком большое');
+            return;
+          }
+          const dataUrl = await toDataUrl(blob);
+          const myAuthor = normalizeHandle(profile.username) || getUserDisplayName(profile) || 'User';
+          const payload = {
+            chat_id: activeChatId,
+            sender_id: user.id,
+            username: myAuthor,
+            avatar_url: profile.avatar_url || '',
+            content: '',
+            attachment_name: 'voice-message.webm',
+            attachment_type: blob.type || 'audio/webm',
+            attachment_size: fmtSize(blob.size),
+            attachment_data: dataUrl,
+            is_voice: true,
+            reply_to: replyTarget ? replyTarget : null
+          };
+          cancelReplyBtn.click();
+          const { data: inserted, error } = await db.from('messages').insert([payload]).select().single();
+          if (error) {
+            alert(error.message);
+            return;
+          }
+          if (inserted) appendMessage(inserted);
+        };
+        try { rec.stop(); } catch { stopVoiceStream(); }
+        return;
+      }
+
+      try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceChunks = [];
+        try {
+          voiceRecorder = new MediaRecorder(voiceStream);
+        } catch {
+          voiceRecorder = new MediaRecorder(voiceStream, { mimeType: 'audio/webm' });
+        }
+        voiceRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) voiceChunks.push(ev.data);
+        };
+        voiceRecorder.start(200);
+        voiceRecordBtn.classList.add('recording-live');
+        voiceRecordBtn.title = t('voiceRecordingBtnTitle');
+      } catch {
+        stopVoiceStream();
+        alert(prefs.lang === 'en' ? 'Microphone access denied' : 'Нет доступа к микрофону');
+      }
     });
 
     fileAttachInput.addEventListener('change', async (e) => {
@@ -4293,10 +4786,77 @@
         sq.className = 'video-note-box';
         const v = document.createElement('video');
         v.src = msg.attachment_data;
-        v.controls = true;
+        v.muted = true;
+        v.loop = true;
         v.playsInline = true;
+        v.autoplay = true;
+        v.play().catch(() => {});
+
+        sq.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          document.querySelectorAll('.video-note-box.expanded-note').forEach((other) => {
+            if (other !== sq) {
+              other.classList.remove('expanded-note');
+              const ov = other.querySelector('video');
+              if (ov) {
+                ov.muted = true;
+                ov.currentTime = 0;
+                ov.play().catch(() => {});
+              }
+            }
+          });
+          sq.classList.remove('expanded-note');
+          void sq.offsetWidth;
+          sq.classList.add('expanded-note');
+          v.muted = false;
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        });
+
         sq.appendChild(v);
         return sq;
+      }
+
+      if (msg.is_voice) {
+        const vBox = document.createElement('div');
+        vBox.className = 'voice-msg-box';
+        vBox.setAttribute('data-voice-id', String(msg.id));
+
+        const cloudStage = document.createElement('div');
+        cloudStage.className = 'voice-cloud-stage';
+        cloudStage.innerHTML = `
+          <svg class="voice-cloud-svg" viewBox="0 0 54 38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 30h30a8.5 8.5 0 0 0 1.6-16.8A13 13 0 0 0 18.5 9.5 11 11 0 0 0 8.2 18 7 7 0 0 0 12 30z" fill="rgba(16, 26, 42, 0.72)"/>
+            <circle cx="21" cy="20" r="1.7" fill="currentColor" stroke="none"/>
+            <circle cx="33" cy="20" r="1.7" fill="currentColor" stroke="none"/>
+          </svg>
+          <div class="voice-wave-bars">
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+          </div>
+        `;
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'voice-play-btn';
+        playBtn.textContent = '▶';
+        playBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          togglePlayVoice(String(msg.id), msg.attachment_data);
+        });
+
+        const metaCol = document.createElement('div');
+        metaCol.className = 'voice-meta-col';
+        metaCol.innerHTML = `
+          <div class="voice-title-row">${esc(t('voiceMessageLabel'))}</div>
+          <div class="voice-status-row">${esc(t('voiceReadyStatus'))}</div>
+        `;
+
+        vBox.appendChild(cloudStage);
+        vBox.appendChild(playBtn);
+        vBox.appendChild(metaCol);
+        return vBox;
       }
 
       const wrap = document.createElement('div');
@@ -4547,6 +5107,7 @@
         attachment_size: pendingFile ? pendingFile.size : '',
         attachment_data: pendingFile ? pendingFile.data : '',
         is_video_note: false,
+        is_voice: false,
         reply_to: replyTarget ? replyTarget : null
       };
 
@@ -4554,10 +5115,12 @@
       clearAttBtn.click();
       cancelReplyBtn.click();
 
-      const { error } = await db.from('messages').insert([payload]);
+      const { data: inserted, error } = await db.from('messages').insert([payload]).select().single();
       if (error) {
         alert(error.message);
+        return;
       }
+      if (inserted) appendMessage(inserted);
     }
 
     sendMsgBtn.addEventListener('click', sendMessage);
