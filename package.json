@@ -1,0 +1,17 @@
+{
+  "name": "splateck",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.splateck.desktop",
+    "productName": "SPLATECK",
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    }
+  }
+}
